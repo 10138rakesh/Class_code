@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body>
+    <div class="justify-evenly items-center flex px-4 py-2 bg-red-300">
+        <input class="bg-red-50 border rounded px-4 py-2" type="text" id="name">
+        <input class="bg-red-50 border rounded px-4 py-2" type="text" id="regno">
+        <input class="bg-red-50 border rounded px-4 py-2" type="text" id="cgpa">
+        <button id="button" onclick="handleClick()" class="border rounded bg-red-50 px-4 py-2 text-black">submit here</button>
+    </div>
+
+    <div class="border p-4 m-4">
+        <table id="table" class="mx-auto ">
+            <tr class="bg-red-200">
+                <th class="border p-3 w-80 text-center">Registration number</th>
+                <th class="border p-3 w-80 text-center">Name</th>
+                <th class="border p-3 w-80 text-center">CGPA</th>
+            </tr>
+        </table>
+    </div>
+
+    <script>
+        let data = [];
+
+        function handleClick() {
+            let obj = {
+                name: document.getElementById('name').value.trim(),
+                regno: document.getElementById('regno').value.trim(),
+                cgpa: document.getElementById('cgpa').value.trim()
+            };
+
+            data.push(obj);
+            console.log(data);
+
+            document.getElementById('name').value = '';
+            document.getElementById('regno').value = '';
+            document.getElementById('cgpa').value = '';
+
+            show();
+        }
+
+        function show() {
+            let newData = data.map((i) => {
+                return `<tr class="bg-red-200">
+                    <th class="border p-3 w-80 text-center">${i.regno}</th>
+                    <th class="border p-3 w-80 text-center">${i.name}</th>
+                    <th class="border p-3 w-80 text-center">${i.cgpa}</th>
+                </tr>`;
+            }).join('');
+
+            document.getElementById("table").innerHTML = `
+                <tr class="bg-red-200">
+                    <th class="border p-3 w-80 text-center">Registration number</th>
+                    <th class="border p-3 w-80 text-center">Name</th>
+                    <th class="border p-3 w-80 text-center">CGPA</th>
+                </tr>
+                ${newData}`;
+        }
+    </script>
+</body>
+</html>
